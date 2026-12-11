@@ -36,7 +36,7 @@ const report = {checkedAt: new Date().toISOString(), ...Object.fromEntries(resul
 const previous = await fetch(statusUrl, {signal: AbortSignal.timeout(8000)})
   .then(r => r.ok ? r.json() : null).catch(() => null);
 // Publish on a change or twice daily. Unchanged checks never redeploy the entrance.
-const changed = !previous || Object.keys(sites).some(k => previous[k] !== report[k]) ||
+const changed = process.env.REFRESH_REPORT === 'true' || !previous || Object.keys(sites).some(k => previous[k] !== report[k]) ||
   !(Date.now() - Date.parse(previous.checkedAt) < 12 * 3600000);
 console.log(JSON.stringify(report));
 if (process.argv.includes('--require-primary')) assert.ok(report.primary, 'Vercel has not resumed serving the article');

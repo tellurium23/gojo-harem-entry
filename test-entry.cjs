@@ -5,6 +5,24 @@ const {readFile} = require('node:fs/promises');
 const {join} = require('node:path');
 const {chromium} = require('playwright');
 
+test('return check verifies real article content and rejects a suspended or stale primary', async t => {
+  const {verifyReturn} = await import('./verify-return.mjs');
+  const server = createServer((req,res) => {
+    const [,mode,kind,type,id] = req.url.split('/');
+    if (mode === 'suspended') return res.writeHead(402).end();
+    if (kind === 'home') return res.end('<html><script src="/_next/test.js"></script></html>');
+    if (kind === 'post') return res.end('<meta property="og:type" content="article">');
+    if (kind === 'api' && type === 'posts') return res.end(JSON.stringify({post:{id,html:mode === 'stale' ? 'old' : 'current',attachments:[]}}));
+    res.writeHead(404).end();
+  });
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  t.after(()=>{ server.closeAllConnections(); return new Promise(resolve=>server.close(resolve)); });
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  await verifyReturn(origin+'/primary',origin+'/standby');
+  await assert.rejects(verifyReturn(origin+'/suspended',origin+'/standby'),/HTTP 402/);
+  await assert.rejects(verifyReturn(origin+'/stale',origin+'/standby'),/differs/);
+});
+
 test('the public entrance selects a working site on each visit', async t => {
   const server = createServer(async (req,res) => {
     const file = {'/':'index.html','/entry.js':'entry.js','/entry.css':'entry.css'}[req.url];
