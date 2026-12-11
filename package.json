@@ -1,0 +1,1 @@
+{"name":"gojo-harem-entry","private":true,"scripts":{"test":"node --test test-entry.cjs"},"devDependencies":{"playwright":"1.60.0"}}

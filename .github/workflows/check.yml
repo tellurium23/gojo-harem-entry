@@ -1,0 +1,29 @@
+name: Check public article
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: availability-report
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node check-sites.mjs --report
+      - name: Update availability branch when the result changes
+        if: ${{ hashFiles('status.json') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          api="repos/$GITHUB_REPOSITORY/contents/status.json"
+          sha=$(gh api "$api?ref=availability" --jq .sha)
+          gh api -X PUT "$api" -f branch=availability -f sha="$sha" \
+            -f message="Refresh site availability" -f content="$(base64 -w0 status.json)" --silent

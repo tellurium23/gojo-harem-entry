@@ -1,0 +1,9 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 1.25rem; color: #30233c; background: #f6f3f8; font: 1rem/1.7 system-ui, sans-serif; }
+main { width: min(100%, 32rem); padding: clamp(1.25rem, 5vw, 2.5rem); border: 1px solid #dcd4e2; border-radius: 1rem; background: white; }
+h1 { margin: 0 0 1rem; font-size: clamp(1.45rem, 5vw, 1.9rem); }
+#status { margin: 1.3rem 0; color: #584760; }
+nav { display: flex; flex-wrap: wrap; gap: .7rem; }
+a { padding: .55rem 1rem; border: 1px solid #684b75; border-radius: .45rem; color: #52325e; font-weight: 600; text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; }
+a:focus-visible { outline: 3px solid #654483; outline-offset: 3px; }
