@@ -5,6 +5,17 @@ const {readFile} = require('node:fs/promises');
 const {join} = require('node:path');
 const {chromium} = require('playwright');
 
+test('the official entry and both direct links are available without JavaScript', async () => {
+  const html = await readFile(join(__dirname,'docs','index.html'),'utf8');
+  assert.doesNotMatch(html,/noindex|nofollow/i);
+  assert.match(html,/<title>五条ハーレム.*五条律/);
+  assert.match(html,/<meta name="description" content="五条ハーレム/);
+  assert.ok(html.includes('<link rel="canonical" href="https://tellurium23.github.io/gojo-harem-entry/">'));
+  for (const host of ['gojo-media-site.vercel.app', '168.110.42.16']) {
+    assert.ok(html.includes('href="https://' + host + '/home"'));
+  }
+});
+
 test('return check verifies real article content and rejects a suspended or stale primary', async t => {
   const {verifyReturn} = await import('./verify-return.mjs');
   const server = createServer((req,res) => {
