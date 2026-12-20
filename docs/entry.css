@@ -7,3 +7,4 @@ nav { display: flex; flex-wrap: wrap; gap: .7rem; }
 a { padding: .55rem 1rem; border: 1px solid #684b75; border-radius: .45rem; color: #52325e; font-weight: 600; text-decoration: none; }
 a:hover, a:focus-visible { text-decoration: underline; }
 a:focus-visible { outline: 3px solid #654483; outline-offset: 3px; }
+#retry { margin-top: 1rem; padding: .7rem 1rem; border: none; border-radius: .5rem; background: #5b4f8e; color: white; font: inherit; cursor: pointer; }

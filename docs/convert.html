@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>記事リンクの一括変換｜五条ハーレム</title>
+  <link rel="stylesheet" href="./entry.css">
+  <link rel="stylesheet" href="./convert.css">
+  <script type="module" src="./convert.js"></script>
+</head>
+<body>
+  <main>
+    <header><a href="./">五条ハーレム</a><span>記事の共有</span></header>
+    <h1>記事リンクの一括変換</h1>
+    <p>Vercel版とOracle版の公開記事のリンクを、どちらでも使える共通URLにまとめて変換します。</p>
+    <p class="private">貼り付けた文章はこの端末内だけで処理します。</p>
+    <div class="row"><label for="source">元のリンク・文章</label><button id="clear" type="button">クリア</button></div>
+    <textarea id="source" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="URLを1件ずつ、またはリンクを含む文章やHTMLをそのまま貼り付けてください。"></textarea>
+    <div class="row"><label for="output">変換結果</label><span role="status" id="count"></span></div>
+    <textarea id="output" rows="5" readonly spellcheck="false" placeholder="貼り付けると自動で変換します。"></textarea>
+    <button id="copy" type="button" disabled>変換結果をコピー</button>
+    <p id="feedback" aria-live="polite"></p>
+    <details>
+      <summary>他のサイトのリンクを直すには</summary>
+      <p>変換結果をコピーし、元のサイトで投稿を編集して貼り替えてください。外部の投稿は自動では変更されません。</p>
+      <p>公開記事の /post/ から始まるリンクが対象です。既存の共通URL、購入者専用ページ、追加のパラメーターが付いたURLはそのまま残します。限定公開やパスワード付きの記事は貼り付けないでください。</p>
+    </details>
+  </main>
+</body>
+</html>
